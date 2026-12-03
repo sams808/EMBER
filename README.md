@@ -1,5 +1,7 @@
 # Ember
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24798997.svg)](https://doi.org/10.5281/zenodo.24798997)
+
 A desktop app for exploring Hanford nuclear-waste tank composition data and
 screening tanks for vitrification (glass immobilization) — search elements
 and analytes across 177 tanks, build tank×element heatmaps and correlation
@@ -58,8 +60,12 @@ Across workspaces:
 
 ## Citing Ember
 
-Each release is archived on Zenodo with a DOI; citation metadata is in
-[`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository").
+Each release is archived on Zenodo. To cite Ember whatever the version, use
+the DOI of all versions, [10.5281/zenodo.24798997](https://doi.org/10.5281/zenodo.24798997);
+to cite one release, use its own DOI (version 2.1.0:
+[10.5281/zenodo.24798998](https://doi.org/10.5281/zenodo.24798998)). Citation metadata
+is in [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this
+repository").
 
 ## Version 2.1
 
