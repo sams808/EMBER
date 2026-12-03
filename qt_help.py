@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 
 APP_NAME = "Ember"                 # settings key, window title, running text
 APP_DISPLAY_NAME = "EMBER"         # the wordmark of the header and the splash
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 APP_SUBTITLE = "Hanford tank waste explorer"
 APP_TAGLINE = "Hanford tank composition explorer & vitrification screening"
 

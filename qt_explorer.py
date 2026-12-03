@@ -334,7 +334,7 @@ class ExplorerPage(QWidget):
         self.unit_combo = QComboBox()
         self.unit_combo.addItem("All")
         self.unit_combo.setToolTip(
-            "All: the Target tables in grams, activity converted to mass through ICRP-107\n"
+            "All: the Target tables in grams, activity converted to mass through the published specific activities\n"
             "specific activities; the co-occurrence tables keep kg and Ci apart.\n"
             "kg or Ci: rows reported in that unit only.")
         self.unit_combo.currentTextChanged.connect(self._sync_run_label)

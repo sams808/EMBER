@@ -49,7 +49,7 @@ TEMPLATES: List[QueryTemplate] = [
         key="uranium_grams_per_tank",
         question="How much uranium is in each tank, in grams?",
         explanation="Reported uranium mass; where a layer gives only isotope activity, "
-                    "that is bridged to grams via ICRP-107 rather than left out.",
+                    "that is bridged to grams via its published specific activity rather than left out.",
         subject_kind="element", subject="U", basis="g",
         group_by=("WasteSiteId",),
     ),

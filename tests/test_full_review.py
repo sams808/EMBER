@@ -383,7 +383,7 @@ class TestReferenceConstantsArePinnedToLiterature:
             assert mass == pytest.approx(expected, rel=2e-3), species
 
     def test_specific_activities_match_literature(self):
-        # ICRP-107 / NIST, Ci per gram.
+        # Literature (NIST), Ci per gram; the bridge uses the published table.
         literature = {"137Cs": 87.0, "90Sr": 138.0, "239Pu": 0.0621, "241Am": 3.43}
         for nuclide, expected in literature.items():
             grams = rd.nuclide_grams_per_ci(nuclide)
@@ -397,12 +397,12 @@ class TestReferenceConstantsArePinnedToLiterature:
 class TestAnalyteMassDisclosureNamesTheBridge:
 
     @requires_real_data
-    def test_an_analyte_subject_on_a_mass_basis_names_icrp(self):
+    def test_an_analyte_subject_on_a_mass_basis_names_the_bridge(self):
         dataset = dm.HanfordDataset()
         dataset.load_local_default()
         result = run_query(dataset, subject=("analyte", "137Cs"), basis="g")
         notes = " ".join(result.disclosures) + " ".join(result.warnings)
-        assert "ICRP" in notes
+        assert "published specific activity" in notes
 
 
 class TestOxideCompositionConservesMass:
@@ -686,18 +686,18 @@ class TestUpdateReviewFindings:
         dataset = dm.HanfordDataset()
         dataset.df = dataset._clean_dataframe(pl.DataFrame({
             "WasteSiteId": ["241-C-106"] * 2,
-            "Analyte": ["Ce", "144Ce/Pr"],
+            "Analyte": ["Pu", "239/240Pu"],
             "WastePhase": ["Sludge (Liquid & Solid)"] * 2,
             "WasteType": ["NA (Sludge)"] * 2,
             "Inventory": [5.02, 2.96e-5],
             "Units": ["kg", "Ci"],
         }))
         dataset.report = None
-        result = run_query(dataset, subject=("element", "Ce"), basis="g")
+        result = run_query(dataset, subject=("element", "Pu"), basis="g")
         set_aside = [w for w in result.warnings if "set aside on the mass basis" in w]
-        assert not any("144Ce/Pr" in w for w in set_aside), set_aside
+        assert not any("239/240Pu" in w for w in set_aside), set_aside
         not_bridgeable = [w for w in result.warnings if "not mass-bridgeable" in w]
-        assert any("144Ce/Pr" in w for w in not_bridgeable), result.warnings
+        assert any("239/240Pu" in w for w in not_bridgeable), result.warnings
 
     def test_tank_explorer_unattributed_note(self):
         """Whatever still parses to no element is named, not dropped in

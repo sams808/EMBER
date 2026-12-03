@@ -89,6 +89,7 @@ class TestProvenanceRecord:
         record = self._record()
         assert "CIAAW" in record.reference_tables["atomic_weights"]
         assert "ICRP" in record.reference_tables["half_lives"]
+        assert "PHOENIX" in record.reference_tables["specific_activities"]
 
     def test_flat_table_covers_nested_fields_and_lists(self):
         table = self._record().as_table().set_index("key")["value"]
@@ -120,7 +121,7 @@ class TestMethodsParagraph:
 
     def test_explains_the_bridged_basis_including_the_overlap_rule(self):
         text = self._text(question={"basis": "g"})
-        assert "ICRP-107" in text
+        assert "published specific" in text
         assert "not already reported as a mass" in text, (
             "the methods text must state WHY some activity rows were set aside"
         )

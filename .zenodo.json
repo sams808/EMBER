@@ -1,0 +1,28 @@
+{
+  "title": "Ember: exploring Hanford tank-waste composition data and screening for vitrification",
+  "upload_type": "software",
+  "description": "Ember is a desktop application (Python, PySide6) for exploring Hanford tank-waste composition data (Best-Basis Inventory, accessed through PNNL PHOENIX) and screening tank waste for vitrification: element and analyte search across 177 tanks, a tank-farm map, heat maps, correlations on a concentration basis, conversion to oxide-basis glass chemistry, published low-activity-waste glass loading rules, and multi-panel figure export. Radionuclide activities are converted to mass with the inventory's published specific activities. Ember is an independent project, not produced by, affiliated with, or endorsed by PNNL or the U.S. Department of Energy.",
+  "creators": [
+    {
+      "name": "Soudani, Sami",
+      "affiliation": "Washington State University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Hanford",
+    "tank waste",
+    "vitrification",
+    "nuclear waste glass",
+    "Best-Basis Inventory",
+    "PySide6",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sams808/EMBER",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -137,7 +137,10 @@ def reference_versions() -> Dict[str, str]:
     return {
         "atomic_weights": "CIAAW 2021 (Prohaska et al., Pure Appl. Chem. 94 (2022) 573)",
         "half_lives": "ICRP Publication 107 (2008), updated to current ENSDF/NUBASE "
-                      "evaluations where they differ by more than 1%",
+                      "evaluations where they differ by more than 1% (cross-check of the "
+                      "specific activities)",
+        "specific_activities": "PHOENIX specific-activity table exported with the composition "
+                               "data (2026-11-16): the Ci-to-gram bridge",
         "species_formulas": "BBI analyte labels, formulas bundled in reference_data.py",
     }
 
@@ -177,7 +180,7 @@ def methods_paragraph(prov: Provenance) -> str:
     basis_text = {
         "kg": "as reported mass (kg)",
         "Ci": "as reported activity (Ci)",
-        "g": "as mass in grams, with activity rows converted using ICRP-107 specific "
+        "g": "as mass in grams, with activity rows converted using the inventory's published specific "
              "activities where the element was not already reported as a mass",
         "wt%": "as a percentage of each layer's mass (layer volume x component density)",
         "g/L": "as grams per litre of layer volume",

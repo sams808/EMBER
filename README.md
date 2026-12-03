@@ -56,6 +56,22 @@ Across workspaces:
   **Help → Debug / Export…** holds the live log viewer and the debug-bundle
   export.
 
+## Citing Ember
+
+Each release is archived on Zenodo with a DOI; citation metadata is in
+[`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository").
+
+## Version 2.1
+
+Curies are converted to grams with the specific activities published with
+the inventory (the PHOENIX table exported alongside the composition data,
+kept in `DB/activities_20261116.csv` and embedded in `reference_data.py`),
+so a reported activity returns the inventory's own mass. Specific activities
+computed from half-lives remain as the cross-check: the two agree within
+0.1% for 40 of 50 nuclides and differ where the inventory uses an older
+half-life (⁷⁹Se, ²²⁹Th, ⁹³Zr, ¹⁵¹Sm; see NOTICE.md). The ¹⁴⁴Ce/Pr pair now
+converts to ¹⁴⁴Ce mass.
+
 ## Version 2.0
 
 Version 2.0 is a rebuild on four layers, with the science modules and

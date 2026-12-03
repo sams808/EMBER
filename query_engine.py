@@ -24,7 +24,7 @@ reproduce the legacy traps):
   attribution booked ALL SO4 mass as S -- any cited sulfur number was
   inflated by ~3x.
 - Unit awareness: kg and Ci are never summed together. The "g" basis puts
-  both on one axis by bridging Ci rows to grams via ICRP-107 specific
+  both on one axis by bridging Ci rows to grams via the inventory's published specific
   activities (reference_data); combined-pair labels (239/240Pu, ...)
   carry no single specific activity and are EXCLUDED from mass bases,
   disclosed rather than silently dropped.
@@ -670,22 +670,22 @@ def _member_disclosure(name: str, contrib: pl.DataFrame) -> str:
             unit = kind.split(":", 1)[1]
             if unit == "Ci":
                 # Name the bridge here too. The ELEMENT path over these same
-                # rows says "Ci→g bridged, ICRP-107" and the analyte path
+                # rows says "Ci→g bridged, published specific activity" and the analyte path
                 # did not, so a template promising "129I (bridged)" produced
                 # notes that never mentioned ICRP at all (review finding).
                 # NOT routed through the "Ci:" branch above: that also
                 # asserts mass is a lower bound, which is false when the
                 # subject IS the nuclide.
-                label = f"analyte rows (Ci→g bridged, ICRP-107)"
+                label = f"analyte rows (Ci→g bridged, published specific activity)"
                 if nuclide_grams_per_ci(name) is None:
-                    label = ("analyte rows (Ci) — no single ICRP-107 specific activity, "
+                    label = ("analyte rows (Ci) — no single published specific activity, "
                              "so this subject carries no mass")
                 parts.append(label)
             else:
                 parts.append(f"analyte rows ({unit})")
             has_direct_mass = True
     if bridged:
-        parts.append(f"{'/'.join(bridged)} (Ci→g bridged, ICRP-107)")
+        parts.append(f"{'/'.join(bridged)} (Ci→g bridged, published specific activity)")
     if excluded:
         parts.append(f"{'/'.join(excluded)} EXCLUDED from mass bases (combined pair, no single specific activity)")
     text = f"{name}: " + "; ".join(parts) + "."
@@ -866,8 +866,8 @@ def run_query(
             labels = sorted(set(dropped.get_column("Analyte").to_list()))
             warnings.append(
                 f"{dropped.height} Ci row(s) not mass-bridgeable and excluded: {', '.join(labels)} "
-                f"(no single ICRP-107 specific activity — combined-pair label, or a nuclide "
-                f"missing from reference_data.NUCLIDE_HALF_LIFE_YEARS)."
+                f"(no single specific activity — 239/240Pu or 243/244Cm, or a nuclide "
+                f"missing from the published table and reference_data.NUCLIDE_HALF_LIFE_YEARS)."
             )
 
     # ---- central data-integrity warnings ----

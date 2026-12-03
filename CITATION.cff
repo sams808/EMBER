@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Ember, please cite it as below."
+type: software
+title: "Ember: exploring Hanford tank-waste composition data and screening for vitrification"
+version: 2.1.0
+date-released: 2026-12-03
+authors:
+  - family-names: Soudani
+    given-names: Sami
+    affiliation: Washington State University
+repository-code: "https://github.com/sams808/EMBER"
+license: MIT
+keywords:
+  - Hanford
+  - tank waste
+  - vitrification
+  - nuclear waste glass
+  - Best-Basis Inventory
+  - PySide6
+  - Python
+abstract: >-
+  Ember is a desktop application (Python, PySide6) for exploring Hanford tank-waste composition data (Best-Basis Inventory, accessed through PNNL PHOENIX) and screening tank waste for vitrification: element and analyte search across 177 tanks, a tank-farm map, heat maps, correlations on a concentration basis, conversion to oxide-basis glass chemistry, published low-activity-waste glass loading rules, and multi-panel figure export. Radionuclide activities are converted to mass with the inventory's published specific activities. Ember is an independent project, not produced by, affiliated with, or endorsed by PNNL or the U.S. Department of Energy.

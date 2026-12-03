@@ -30,9 +30,14 @@ that can drift from the constants they came from):
 
 - SPECIES_ELEMENT_MASS_FRACTIONS[analyte][element] = mass fraction of
   `element` in that species (e.g. S in SO4 = 32.06/96.06 ~= 0.3338).
-- SPECIFIC_ACTIVITY_CI_PER_G[nuclide] = ln2 * N_A / (T_half_s * A) / 3.7e10,
-  the Ci->gram bridge (A = mass number, the standard <0.1% approximation
-  of the isotopic molar mass).
+- SPECIFIC_ACTIVITY_CI_PER_G[nuclide] = ln2 * N_A / (T_half_s * A) / 3.7e10
+  (A = mass number, the standard <0.1% approximation of the isotopic molar
+  mass): the cross-check of the published table below.
+
+Bundled from the data provider: PUBLISHED_SPECIFIC_ACTIVITY_CI_PER_G, the
+PHOENIX specific-activity table exported with the composition data. It is
+the Ci->gram bridge (BRIDGE_SPECIFIC_ACTIVITY_CI_PER_G falls back to the
+half-life value for a nuclide the table lacks).
 
 Citations: Prohaska et al., Pure Appl. Chem. 94 (2022) 573 (CIAAW 2021);
 ICRP Publication 107, Ann. ICRP 38(3) (2008).
@@ -242,13 +247,85 @@ def _specific_activities() -> Dict[str, Optional[float]]:
 SPECIES_ELEMENT_MASS_FRACTIONS: Dict[str, Dict[str, float]] = _species_mass_fractions()
 SPECIFIC_ACTIVITY_CI_PER_G: Dict[str, Optional[float]] = _specific_activities()
 
+# Specific activities (Ci/g) PUBLISHED by the inventory itself: the PHOENIX
+# specific-activity table exported with the composition data (2026-11-16, 51
+# labels, keyed by Constituent_Name). These are the Ci->gram bridge. The
+# inventory's model-estimated nuclides were converted from atom counts with
+# these values, so reported Ci / published Ci-per-g returns the inventory's
+# own mass; the half-life values above give the same bridge within 0.1 % for
+# 40 of the 50 single nuclides and differ where a newer half-life evaluation is used
+# (79Se -11 %, 229Th -7 %, 93Zr -7 %, 151Sm -5 %, 94Nb, 63Ni, 232U, 99Tc ~1 %).
+# 144Ce/Pr is published as 6372.7 Ci per gram of 144Ce: the Ce + Pr activity of
+# the pair in equilibrium, twice 144Ce's own, so the pair bridges to 144Ce mass
+# (144Pr's mass is 4e-5 of it). 239/240Pu and 243/244Cm are not published and
+# stay unbridgeable.
+PUBLISHED_SPECIFIC_ACTIVITY_CI_PER_G: Dict[str, float] = {
+    "228Ac": 2235061.7401,
+    "144Ce/Pr": 6372.7,
+    "239Pu": 0.06207,
+    "242Pu": 0.0039396,
+    "3H": 9621.6,
+    "60Co": 1130.5,
+    "90Sr": 138.03,
+    "134Cs": 1292.0,
+    "137Cs": 86.785,
+    "14C": 4.4684,
+    "151Sm": 26.307,
+    "154Eu": 270.17,
+    "155Eu": 485.59,
+    "226Ra": 0.98933,
+    "227Ac": 72.333,
+    "229Th": 0.21386,
+    "63Ni": 56.749,
+    "93mNb": 238.78,
+    "152Eu": 173.71,
+    "228Ra": 272.23,
+    "129I": 0.00017653,
+    "237Np": 0.00070491,
+    "232Th": 1.100733034e-07,
+    "93Zr": 0.0025629,
+    "59Ni": 0.079732,
+    "79Se": 0.0156053290892,
+    "99Tc": 0.016954,
+    "231Pa": 0.047186,
+    "126Sn": 0.0123367180619,
+    "106Ru": 3306.7,
+    "113mCd": 224.39,
+    "125Sb": 1037.0,
+    "90Y": 543420.0,
+    "137mBa": 537840000.0,
+    "232U": 22.077739936,
+    "238Pu": 17.129,
+    "240Pu": 0.22708,
+    "241Am": 3.4284,
+    "241Pu": 103.02,
+    "243Am": 0.19963,
+    "243Cm": 50.559,
+    "244Cm": 80.952,
+    "242Cm": 3314.5034765,
+    "235U": 2.161e-06,
+    "236U": 6.4684e-05,
+    "238U": 3.3606e-07,
+    "233U": 0.0096383,
+    "234U": 0.0062108,
+    "94Nb": 0.19017,
+    "228Th": 819.68729522,
+    "230Th": 0.020616,
+}
+SPECIFIC_ACTIVITY_SOURCE = "PHOENIX specific-activity table (2026-11-16 export)"
+
+# The bridge: the published value where one exists, the half-life value otherwise.
+BRIDGE_SPECIFIC_ACTIVITY_CI_PER_G: Dict[str, Optional[float]] = {
+    **SPECIFIC_ACTIVITY_CI_PER_G, **PUBLISHED_SPECIFIC_ACTIVITY_CI_PER_G}
+
 
 def nuclide_grams_per_ci(nuclide: str) -> Optional[float]:
-    """Grams of the nuclide per curie, or None when the label carries no
-    single specific activity (combined pairs, unknown labels). Accepts any
+    """Grams of the nuclide per curie (published specific activity, else the
+    half-life value), or None when the label carries no single specific
+    activity (239/240Pu, 243/244Cm, unknown labels). Accepts any
     label form parse_isotope recognizes ("Cs-137" == "137Cs")."""
-    key = nuclide if nuclide in SPECIFIC_ACTIVITY_CI_PER_G else canonical_nuclide_label(nuclide)
-    sa = SPECIFIC_ACTIVITY_CI_PER_G.get(key)
+    key = nuclide if nuclide in BRIDGE_SPECIFIC_ACTIVITY_CI_PER_G else canonical_nuclide_label(nuclide)
+    sa = BRIDGE_SPECIFIC_ACTIVITY_CI_PER_G.get(key)
     if sa is None or sa <= 0:
         return None
     return 1.0 / sa

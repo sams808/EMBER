@@ -151,7 +151,7 @@ class QueryPage(QWidget):
         self.basis_combo = QComboBox()
         self.basis_combo.addItems(BASES)
         self.basis_combo.setToolTip(
-            "g: mass, with activity rows converted to grams through ICRP-107 specific activities.\n"
+            "g: mass, with activity rows converted to grams through the inventory's published specific activities.\n"
             "kg / Ci: one reported unit only.\n"
             "wt% and g/L: divided by the mass or the volume of each waste layer.")
         self.basis_combo.currentTextChanged.connect(self._sync_run_label)

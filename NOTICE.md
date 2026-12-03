@@ -350,8 +350,8 @@ label.
 
 The **Basis** picker of the tables sets the unit for that ranking. `kg`
 and `Ci` keep a single reported unit; **`All` means grams**, with curie
-rows bridged onto the same mass axis through ICRP-107 specific
-activities. It does *not* rank kilograms against curies, which compares
+rows bridged onto the same mass axis through the inventory's published
+specific activities. It does *not* rank kilograms against curies, which compares
 nothing. (The other tables on this page are audits of the data as
 reported, and are unaffected.)
 
@@ -619,7 +619,7 @@ radionuclide ¹²⁹I, in curies; no stable-iodine mass exists in the
 inventory. Selenium is reported site-wide as ⁷⁹Se in curies, and as an
 elemental mass in only part of the layers (153 layers carry a reported
 mass and 383 only the nuclide, on the bundled dataset). The engine
-converts curies to grams with ICRP-107 specific activities (§19), which
+converts curies to grams with the inventory's published specific activities (§19), which
 is what lets a radionuclide sit beside sulfate in one matrix. Naming the
 nuclide gives one consistently defined quantity in every layer. Naming
 the element `Se` instead mixes two different quantities — a reported
@@ -1407,7 +1407,7 @@ compose it:
   baskets ship for salt formers, halides, glass formers, RCRA metals, and
   mobile long-lived nuclides).
 - **Basis** — `kg` (kg rows only), `Ci` (activity only), `g` (kg **and**
-  Ci on one mass axis: Ci rows are bridged to grams via ICRP-107 specific
+  Ci on one mass axis: Ci rows are bridged to grams via the published specific
   activities), `wt%` (grams per gram of layer mass), or `g/L` (grams per
   liter of layer volume). Layer masses/volumes come from the per-layer
   Volume and ComponentDensity columns, summed over every in-scope layer of
@@ -1439,11 +1439,19 @@ Three honesty rules the engine enforces everywhere:
    weights. (Elsewhere in the app, legacy views may still attribute a
    species' full mass to its first element — the Query engine never does.)
 2. **Units are never mixed silently.** kg and Ci are separate worlds; the
-   `g` basis unites them only through nuclide-specific activities
-   (ICRP-107 half-lives, updated to current ENSDF/NUBASE evaluations
-   where they differ >1%). Combined-pair labels (239/240Pu, 243/244Cm,
-   144Ce/Pr) carry no single specific activity and are **excluded from
-   mass bases with a visible warning** — never silently dropped.
+   `g` basis unites them only through nuclide-specific activities: the
+   PHOENIX specific-activity table exported with the composition data
+   (2026-11-16), the values the inventory itself used to turn its
+   model-estimated atom counts into curies, so a reported curie returns the
+   inventory's own mass. Specific activities computed from half-lives
+   (ICRP-107, updated to current ENSDF/NUBASE evaluations where they differ
+   >1%) are the cross-check: they agree within 0.1% for 40 of the 50 single
+   nuclides and differ where the inventory uses an older half-life (⁷⁹Se
+   −11%, ²²⁹Th −7%, ⁹³Zr −7%, ¹⁵¹Sm −5%, five others about 1%). ¹⁴⁴Ce/Pr
+   bridges to ¹⁴⁴Ce mass (its published value counts the Ce + Pr activity
+   in equilibrium). The pairs 239/240Pu and 243/244Cm carry no single
+   specific activity and are **excluded from mass bases with a visible
+   warning** — never silently dropped.
 3. **Every resolution is disclosed.** The Notes tab (and every export)
    states per member exactly what it resolved to — e.g. iodine: *"129I
    (Ci→g bridged); no stable-isotope reporting exists — mass is a lower
@@ -1491,7 +1499,8 @@ Every export can carry a `provenance` record (`provenance.py`) stating:
   plot spec. Both are declarative, so the record is the query itself
   rather than a description of it.
 - **which assumptions** — the reference tables in force (CIAAW 2021
-  atomic weights; ICRP-107 half-lives updated to current evaluations),
+  atomic weights; the published PHOENIX specific activities, with ICRP-107
+  half-lives updated to current evaluations as their cross-check),
   the app and Python versions, and *every warning and disclosure the
   engine raised*. A number is only as good as the exclusions behind it.
 

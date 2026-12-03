@@ -14,7 +14,7 @@ answer it honestly for three reasons, each of which changes the result:
 2. It worked in one unit at a time. Iodine exists in the BBI only as
    129I and selenium (site-wide) only as 79Se, both in curies, so a kg
    matrix could never put them beside sulfate. Members here go through
-   run_query, which bridges curies to grams (ICRP-107), apportions
+   run_query, which bridges curies to grams (published specific activities), apportions
    species stoichiometrically and suppresses restatements.
 3. It treated every tank as an independent observation. Many BBI layers
    are one waste-type TEMPLATE composition multiplied by a volume: the
