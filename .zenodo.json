@@ -1,11 +1,15 @@
 {
   "title": "Ember: exploring Hanford tank-waste composition data and screening for vitrification",
   "upload_type": "software",
-  "description": "Ember is a desktop application (Python, PySide6) for exploring Hanford tank-waste composition data (Best-Basis Inventory, accessed through PNNL PHOENIX) and screening tank waste for vitrification: element and analyte search across 177 tanks, a tank-farm map, heat maps, correlations on a concentration basis, conversion to oxide-basis glass chemistry, published low-activity-waste glass loading rules, and multi-panel figure export. Radionuclide activities are converted to mass with the inventory's published specific activities. Ember is an independent project, not produced by, affiliated with, or endorsed by PNNL or the U.S. Department of Energy.",
+  "description": "Ember is a desktop application (Python, PySide6) for exploring Hanford tank-waste composition data (Best-Basis Inventory, accessed through PNNL PHOENIX) and screening tank waste for vitrification: element and analyte search across 177 tanks, a tank-farm map, heat maps, correlations on a concentration basis, conversion to oxide-basis glass chemistry, published low-activity-waste glass loading rules, and multi-panel figure export. Radionuclide activities are converted to mass with the inventory's published specific activities. The software contains no tank inventory data: users download the Best-Basis Inventory from PHOENIX (https://phoenix.pnnl.gov) themselves. Ember is an independent project, not produced or endorsed by PNNL or the U.S. Department of Energy.",
   "creators": [
     {
       "name": "Soudani, Sami",
       "affiliation": "Washington State University"
+    },
+    {
+      "name": "McCloy, John S.",
+      "affiliation": "Nuclear, Optical, Magnetic, and Electronic Materials Laboratory (NOME), School of Mechanical and Materials Engineering, Washington State University"
     }
   ],
   "license": "MIT",
@@ -24,5 +28,16 @@
       "relation": "isSupplementTo",
       "scheme": "url"
     }
-  ]
+  ],
+  "contributors": [
+    {
+      "name": "Washington State University",
+      "type": "HostingInstitution"
+    },
+    {
+      "name": "U.S. Department of Energy",
+      "type": "Sponsor"
+    }
+  ],
+  "notes": "Developed in the Nuclear, Optical, Magnetic, and Electronic Materials Laboratory (NOME) of Prof. John S. McCloy, School of Mechanical and Materials Engineering, Washington State University, with support from the U.S. Department of Energy (DOE). Funding was provided by the U.S. Department of Energy (DOE) under contracts 89304022CEM000015 and 89303925CEM000059."
 }

@@ -25,8 +25,8 @@ questions like:
 - How do I turn several of these plots into one figure for a report or
   slide deck?
 
-The bundled composition data (`Hanford.csv`, `Tank_attributes.csv`) comes
-from PNNL's [PHOENIX](https://phoenix.pnnl.gov) (Hanford Online Information
+The composition data Ember reads (`Hanford.csv`, `Tank_attributes.csv`) is
+not distributed with Ember: each user downloads it (see `DATA.md`) from PNNL's [PHOENIX](https://phoenix.pnnl.gov) (Hanford Online Information
 Exchange), the access mechanism for Tri-Party Agreement tank waste
 databases:
 
@@ -39,7 +39,7 @@ databases:
 > https://phoenix.pnnl.gov
 
 **Ember (this application) is an independent project and is not produced
-by, affiliated with, or endorsed by PNNL or the U.S. Department of
+or endorsed by PNNL or the U.S. Department of
 Energy.**
 
 Developed by Sami Soudani, in the McCloy group at Washington State
@@ -64,9 +64,9 @@ Three ways to run Ember, depending on who you are:
 
 ### 1.1 Input files
 
-Ember expects two files next to it (already the case for both the git
-repo and the portable zip — you don't need to supply your own copies
-unless you want to analyze a different export):
+Ember expects two files next to it, downloaded from PHOENIX by the user
+(this repository contains no inventory data; `DATA.md` lists what to
+download and where to place it):
 
 - `Hanford.csv` — composition data with columns `WasteSiteId, Analyte,
   WastePhase, WasteType, Inventory, Units` (required) plus optional
@@ -79,15 +79,15 @@ unless you want to analyze a different export):
   metadata available.
 
 Ember can also open `.csv`, `.tsv`, `.txt`, and `.parquet`/`.pq` files via
-**Load CSV/Parquet…**, so you can point it at an updated PHOENIX export
+**File → Open data file…**, so you can point it at an updated PHOENIX export
 without editing anything.
 
-### 1.2 Known anomalies in the bundled 2026 export
+### 1.2 Known anomalies in the 2026 export
 
-Two rows of the bundled BBI re-export (published 2025-12-31 / 2026-06-30)
+Two rows of the BBI re-export (published 2025-12-31 / 2026-06-30)
 look like upstream data problems, found by cross-checking the export
 against itself and against the same pull's per-layer volumes product.
-Ember deliberately does **not** drop or "correct" bundled data — it
+Ember deliberately does **not** drop or "correct" published data — it
 computes what was published and warns — so both are listed here until the
 BBI republishes:
 

@@ -13,9 +13,15 @@ htmlcov/
 .vscode/
 .idea/
 
-# Hanford.csv/Tank_attributes.csv are committed (see PHOENIX citation in
-# NOTICE.md / About dialog) so the app works out of the box after a clone.
-# Cache files derived from them at runtime are not.
+# Tank inventory data is never committed: each user downloads it from PHOENIX
+# (see DATA.md). Cache files derived from it at runtime are not committed either.
+/Hanford.csv
+/hanford.csv
+/Hanford.tsv
+/hanford.tsv
+/Tank_attributes.csv
+/tank_attributes.csv
+/DB/
 *.parquet
 
 # App-generated output

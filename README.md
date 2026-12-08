@@ -18,7 +18,7 @@ from-scratch rewrite of an earlier Tkinter prototype
 (`hanford_tank_gui_app.py`); that prototype's full history remains archived
 alongside this repo for reference, not in this git history.
 
-**Ember is an independent project — not produced by, affiliated with, or
+**Ember is an independent project — not produced or
 endorsed by PNNL or the U.S. Department of Energy.** See [`NOTICE.md`](NOTICE.md)
 for the full user manual (every workspace, every formula, every source
 citation) and the exact data provenance.
@@ -71,7 +71,7 @@ repository").
 
 Curies are converted to grams with the specific activities published with
 the inventory (the PHOENIX table exported alongside the composition data,
-kept in `DB/activities_20261116.csv` and embedded in `reference_data.py`),
+written into `reference_data.py` as reference constants),
 so a reported activity returns the inventory's own mass. Specific activities
 computed from half-lives remain as the cross-check: the two agree within
 0.1% for 40 of 50 nuclides and differ where the inventory uses an older
@@ -121,10 +121,11 @@ project).
 python qt_main.py
 ```
 
-Or double-click `Ember.bat`. `Hanford.csv` and `Tank_attributes.csv` are
-committed to this repo and auto-detected next to the script (or the built
-`.exe`) on launch — no separate data download needed. Point **Load
-CSV/Parquet…** at a different export if you want to analyze updated data.
+Or double-click `Ember.bat`. Ember needs the inventory itself, which is not
+in this repository: download it from PHOENIX and place `Hanford.csv` (and
+optionally `Tank_attributes.csv`) next to `qt_main.py`, as described in
+[`DATA.md`](DATA.md). It is then found automatically on launch; **File →
+Open data file…** opens an export kept anywhere else.
 
 ### Standalone `.exe` (no Python needed)
 
@@ -143,11 +144,13 @@ coverage. See `tests/` for the test suite (`pytest`).
 
 ## Data
 
-`Hanford.csv` / `Tank_attributes.csv` **are committed to this repository**
-so the app works immediately after a clone — no separate download step.
-They come from PNNL's [PHOENIX](https://phoenix.pnnl.gov) (Hanford Online
-Information Exchange), the access mechanism for Tri-Party Agreement tank
-waste databases:
+**This repository contains no Hanford tank inventory data.** Users fetch the
+Best-Basis Inventory from PNNL's [PHOENIX](https://phoenix.pnnl.gov)
+(Hanford Online Information Exchange), the access mechanism for Tri-Party
+Agreement tank waste databases, and place it next to Ember: what to
+download, the file names and the folders are in [`DATA.md`](DATA.md).
+Releases up to 2.1.0 included a copy of the 2026 export; from 2.1.1 on,
+none is distributed. Data citation:
 
 > Brulotte, P.J., and Christensen, K.C.. "Tri-Party Agreement databases,
 > access mechanism and procedures". United States. doi:10.2172/10112540.
@@ -159,6 +162,11 @@ waste databases:
 
 See [`NOTICE.md`](NOTICE.md) for the full citation context and independence
 disclaimer.
+
+## Acknowledgements
+
+Ember is developed in the Nuclear, Optical, Magnetic, and Electronic Materials Laboratory (NOME) of Prof. John S. McCloy, School of Mechanical and Materials Engineering, Washington State University, with support from the U.S. Department of Energy (DOE).
+Funding was provided by the U.S. Department of Energy (DOE) under contracts 89304022CEM000015 and 89303925CEM000059.
 
 ## License
 

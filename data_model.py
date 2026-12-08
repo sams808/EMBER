@@ -185,8 +185,10 @@ class HanfordDataset:
         if comp_path is None:
             raise FileNotFoundError(
                 "Could not find Hanford.csv next to the app or in the current "
-                "folder. Place Hanford.csv (and optionally Tank_attributes.csv) "
-                "next to Ember, or use 'Load CSV/Parquet'."
+                "folder. Ember ships no inventory data: download the Best-Basis "
+                "composition export from PHOENIX (https://phoenix.pnnl.gov), save it "
+                "as Hanford.csv (and optionally Tank_attributes.csv) next to Ember, "
+                "or use File > Open data file. See DATA.md."
             )
         attr_path = find_first_existing_file(
             [comp_path.parent, app_base_dir(), Path.cwd()], DEFAULT_ATTRIBUTES_FILENAMES

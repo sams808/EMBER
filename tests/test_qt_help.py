@@ -185,7 +185,7 @@ class TestHelpDialog:
 class TestAboutText:
     def test_about_states_that_the_project_is_independent(self):
         assert "independent project" in qh.ABOUT_HTML
-        assert "not produced by, affiliated with, or" in qh.ABOUT_HTML
+        assert "not produced or" in qh.ABOUT_HTML
         assert "endorsed by PNNL or the U.S. Department of Energy" in qh.ABOUT_HTML
 
     def test_about_credits_the_author(self):

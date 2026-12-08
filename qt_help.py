@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 
 APP_NAME = "Ember"                 # settings key, window title, running text
 APP_DISPLAY_NAME = "EMBER"         # the wordmark of the header and the splash
-APP_VERSION = "2.1.0"
+APP_VERSION = "2.1.1"
 APP_SUBTITLE = "Hanford tank waste explorer"
 APP_TAGLINE = "Hanford tank composition explorer & vitrification screening"
 
@@ -98,7 +98,8 @@ Composer. See Help &rarr; User guide for the full manual, including every
 formula behind the vitrification screening tools.</p>
 
 <h3>Data source</h3>
-<p>The bundled composition data (<code>Hanford.csv</code>, <code>Tank_attributes.csv</code>) comes from
+<p>The composition data (<code>Hanford.csv</code>, <code>Tank_attributes.csv</code>) is not distributed with
+{APP_NAME}; each user downloads it (see DATA.md in the repository) from
 PNNL's <a href="https://phoenix.pnnl.gov">PHOENIX</a> (Hanford Online Information Exchange), the access
 mechanism for Tri-Party Agreement tank waste databases:</p>
 <p class="small">
@@ -107,7 +108,7 @@ procedures". United States. doi:10.2172/10112540. https://www.osti.gov/servlets/
 "PNNL Hanford Online Information Exchange (PHOENIX)", Pacific Northwest National Laboratory,
 Richland WA, U.S. Department of Energy. https://phoenix.pnnl.gov
 </p>
-<p>{APP_NAME} (this application) is an independent project, not produced by, affiliated with, or
+<p>{APP_NAME} (this application) is an independent project, not produced or
 endorsed by PNNL or the U.S. Department of Energy.</p>
 
 <h3>Built on</h3>
